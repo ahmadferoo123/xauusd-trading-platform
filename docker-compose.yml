@@ -1,0 +1,25 @@
+# Roman Urdu: Yeh file backend aur frontend dono ko EK command se
+# concurrently run karti hai. Run karne ke liye: docker compose up --build
+#
+# Backend:  http://localhost:8000
+# Frontend: http://localhost:3000
+
+services:
+  backend:
+    build: ./backend
+    container_name: xauusd-backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Production mein yahan apna Vercel/Render URL comma-separated add karo
+      - CORS_EXTRA_ORIGINS=
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xauusd-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
